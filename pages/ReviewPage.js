@@ -1,4 +1,5 @@
-import {View, Text, Button} from 'react-native';
+import React from 'react';
+import { View, Text, Button, StyleSheet } from 'react-native';
 import axios from 'axios';
 
 export default function ReviewPage({ route, navigation }) {
@@ -6,7 +7,7 @@ export default function ReviewPage({ route, navigation }) {
 
     const handleSubmit = async () => {
         try {
-            const response = await axios.post('http://192.168.30.113:8000/registration/api/register/', formData
+            const response = await axios.post('http://192.168.30.113:8083/registration/api/register/', formData
 
             );
         }catch (error) {
@@ -16,7 +17,9 @@ export default function ReviewPage({ route, navigation }) {
     };
 
     return (
-        <View>
+        <View style={styles.container}>
+            <Text style={styles.title}>Review</Text>
+            <Text style={{ marginBottom: 12 }}>This is the review page. Add review content here.</Text>
             <Text>Review Successful!</Text>
             <Text>First Name: {formData.first_name}</Text>
             <Text>Last Name: {formData.last_name}</Text>
@@ -34,6 +37,11 @@ export default function ReviewPage({ route, navigation }) {
 
     );
 }
+
+const styles = StyleSheet.create({
+  container: { padding: 16, flex: 1, justifyContent: 'center', alignItems: 'center' },
+  title: { fontSize: 20, fontWeight: 'bold', marginBottom: 8 },
+});
 
 
 
